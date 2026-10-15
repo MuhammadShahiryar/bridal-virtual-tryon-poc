@@ -11,6 +11,8 @@ Documentation:
 - [Command reference](#command-reference): every package script and optional checks.
 - [Testing guide](docs/testing-guide.md): manual smoke test, focused tests, browser debugging and safe mock API examples.
 - [Asset manifest](#add-approved-images), [live configuration](#enable-live-mode-only-when-authorized), [API contract](#api), and [deployment](#vercel-deployment--manual-permission-required).
+- [Included image sources](docs/demo-image-sources.md): four downloaded sample inputs, credits, licenses and quality limitations.
+- [AI provider comparison](docs/ai-provider-comparison.md): FASHN alternatives, published pricing, capabilities, privacy, limitations and a proposed evaluation process.
 - [Implementation report](docs/implementation-status.md): actual validation results, review fixes and remaining requirements.
 - [Live quality log](docs/quality-test-results.md): T01–T16 matrix and human scoring template; live tests have not run.
 
@@ -105,20 +107,22 @@ Browser components call this app's REST handlers; they never import the private 
 
 ## Add approved images
 
-Only manually supplied, consented **adult** photographs and approved garment photographs belong here. All files under `public/` are publicly fetchable unless the hosting platform protects them. Never add private customer images, unconsented faces or sensitive images.
+Four downloaded inputs are included: a fictional AI-generated full-body adult, a fictional adult portrait, a historical Western wedding gown and a red bridal lehenga on mannequins. Their sources, licenses and limitations are documented in [Included image sources](docs/demo-image-sources.md), with public attribution at `/demo/image-credits.txt`. These are sample inputs, not app-generated results. The four `02` slots still use illustration fallbacks.
+
+Additional identifiable-person photographs must show consented **adults**, with permission for AI processing and intended display; garment images need appropriate usage rights. All files under `public/` are publicly fetchable unless the hosting platform protects them. Never add private customer images, unconsented faces or sensitive images.
 
 | Catalog ID | Required file | Type |
 | --- | --- | --- |
-| `person-full-01` | `public/demo/people/fullbody-01.jpg` | Full-body adult |
+| `person-full-01` | `public/demo/people/fullbody-01.png` | Included fictional full-body adult |
 | `person-full-02` | `public/demo/people/fullbody-02.jpg` | Full-body adult |
-| `person-portrait-01` | `public/demo/people/portrait-01.jpg` | Adult portrait / upper body |
+| `person-portrait-01` | `public/demo/people/portrait-01.jpg` | Included fictional adult portrait |
 | `person-portrait-02` | `public/demo/people/portrait-02.jpg` | Adult portrait / upper body |
-| `dress-western-01` | `public/demo/dresses/western-gown-01.jpg` | Simple Western gown |
+| `dress-western-01` | `public/demo/dresses/western-gown-01.jpg` | Included historical Western gown |
 | `dress-western-02` | `public/demo/dresses/western-gown-02.jpg` | Detailed Western gown |
-| `dress-south-asian-01` | `public/demo/dresses/south-asian-lehenga-01.jpg` | Complete lehenga set |
+| `dress-south-asian-01` | `public/demo/dresses/south-asian-lehenga-01.jpg` | Included complete lehenga set |
 | `dress-south-asian-02` | `public/demo/dresses/south-asian-lehenga-02.jpg` | Complete bridal ensemble |
 
-Default slots use genuine JPEG files; renaming PNG bytes to `.jpg` is rejected. To use PNG/WebP, change the corresponding fixed path in `src/lib/catalog.ts`. No path or URL can be supplied by the browser. Inputs are limited to **10 MiB each**, validated by extension and file signature, and prevented from escaping `public/demo` through traversal or symlinks. These checks do not replace a full image decoder; corrupt files with valid signatures may still fail upstream.
+The first full-body slot uses PNG; the other slots use JPEG. Renaming PNG bytes to `.jpg` is rejected. To change formats, update the corresponding fixed path in `src/lib/catalog.ts`. No path or URL can be supplied by the browser. Inputs are limited to **10 MiB each**, validated by extension and file signature, and prevented from escaping `public/demo` through traversal or symlinks. These checks do not replace a full image decoder; corrupt files with valid signatures may still fail upstream.
 
 Use sharp, well-lit, adequately sized source images. Full-body photos should show the whole standing person with minimal occlusion; portraits should clearly show the face. Product images should show the entire gown or coordinated blouse/skirt/dupatta, including the hem. Avoid filters, severe crops, watermarks and hands/hair obscuring key details. Originals retain their aspect ratio in the UI.
 
@@ -258,4 +262,4 @@ If platform protection is unavailable, remain in mock mode. A real server-side a
 
 ## Remaining owner requirements
 
-Supply approved photographs, private credentials/credits and permission for the first real generation. Live image quality, latency, billing, production protection and deployed behavior remain unverified until those steps are performed. Deployment and the optional 16-combination paid evaluation require separate authorization.
+Four sample inputs are included; review their [limitations and licenses](docs/demo-image-sources.md) and supply better studio photographs for formal quality evaluation. Private credentials/credits and permission for the first real generation are still required. Live image quality, latency, billing, production protection and deployed behavior remain unverified until those steps are performed. Deployment and the optional 16-combination paid evaluation require separate authorization.

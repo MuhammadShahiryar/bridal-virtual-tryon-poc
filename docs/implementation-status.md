@@ -2,7 +2,7 @@
 
 Date: 15 October 2026.
 
-**Coding deliverable complete for phases 0–5. Phase 6 requires owner-supplied assets, credentials, spending approval and human evaluation.** No paid AI calls, purchases, pushes or deployments were performed.
+**Coding deliverable complete for phases 0–5. Four downloaded sample inputs are now included. Phase 6 requires credentials, spending approval, suitable evaluation inputs and human evaluation.** No paid AI calls, purchases, pushes or deployments were performed by the implementation agent.
 
 The original specification remains at `BRIDAL_VIRTUAL_TRYON_CODEX_IMPLEMENTATION_PLAN.md` without changes. The repository was initially empty except for that staged plan. Work is on `main`; no commits were created and the original staged file was preserved.
 
@@ -29,16 +29,18 @@ For first-time setup and all environment variables, use the [README](../README.m
 | `pnpm install --frozen-lockfile` | Passed; lockfile current |
 | `pnpm lint` | Passed, no errors or warnings in final run |
 | `pnpm typecheck` | Passed, including Next route type generation |
-| `pnpm test` | Passed: 129 tests across 10 files |
-| `pnpm build` | Passed: all 6 page/API routes built, no final build warnings |
+| `pnpm test` | Passed: 130 tests across 10 files after adding the sample images |
+| Production build | Initial `pnpm build` passed during implementation. During the image follow-up, Turbopack's local CSS worker was blocked by an environment port permission even after requesting escalation; `TRYON_PROVIDER_MODE=mock FASHN_API_KEY= pnpm build --webpack` passed with all 6 page/API routes built |
 | `pnpm exec playwright install chromium` | Installed Chromium, headless shell and FFmpeg |
-| `pnpm test:e2e` | Passed: 6 retained browser tests across desktop and mobile Chromium |
+| `pnpm test:e2e` | Passed: 6 browser tests across desktop and mobile Chromium, including decoding all four included images through Next image optimization, fictional-adult labels and the public attribution file |
 | Temporary visual QA | Passed: 2 extra browser captures; desktop/mobile illustration-only screenshots visually inspected; temporary test removed, screenshots outside the repository |
+| Sample-image visual QA | Passed: desktop/mobile screenshots with the four downloaded inputs inspected; the lehenga's EXIF orientation displays upright. Temporary captures remained outside the repository; local inspection server stopped |
 | `git diff --check` | Passed for review fixes; staged application files also pass. The supplied plan has four existing Markdown hard-break whitespace notices |
 | New-file whitespace validation | Passed using `git diff --no-index --check` for new files |
 | `git check-ignore .env.local` | Confirmed ignored |
 | Client-bundle inspection | No `FASHN_API_KEY`, `DEMO_SESSION_SECRET` or `predictions.run` references found in `.next/static` |
 | Server file tracing inspection | No environment files, Git metadata or test sources in traced server artifacts |
+| Downloaded input validation | All four originals fully decoded using Next's installed Sharp dependency; formats, sizes and image dimensions checked; SHA-256 hashes recorded in the image source document |
 
 Browser flows use the built production app in forced mock mode with an empty provider key and isolated local server. Both photo workflows, collection filters, disabled controls during work, completion, mock download, image loading, layout overflow, health and origin/session guards were exercised. Mobile coverage uses an iPhone-sized Chromium viewport, not actual iOS Safari hardware. No photo/face artifacts were uploaded.
 
@@ -46,7 +48,7 @@ Initial sandbox restrictions prevented package downloads, the build's CSS worker
 
 ## Material limitations and assumptions
 
-- **No approved photos supplied:** all eight slots currently display clearly marked illustrations. Mock generation intentionally works without them; live generation requires valid selected files.
+- **Starter inputs included:** four downloaded samples cover one full-body adult, one portrait, one historical gown and one complete lehenga. The people are fictional AI-generated adults, with visible synthetic limitations; garments show mannequins. Four optional second-sample slots retain illustrations. Sources, licenses and benchmark limitations are in [demo-image-sources.md](demo-image-sources.md). Clean studio references, including a simple modern gown, are still needed for formal quality evaluation.
 - **No real provider calls:** SDK integration is validated by types and mocked request assertions, not a genuine model output. `fashn@0.15.0` has stale types for Try-On Max `fast` and Product to Model face-reference fields; the narrow adapter follows verified current official endpoint docs. Review it before authorized live testing.
 - **Authentication relies on platform protection:** production live mode requires a strong signing key and explicit protection attestation. The environment attestation does not configure or verify actual access control. Deployment protection must cover pages, APIs and static assets.
 - **Local throttling is best effort:** the in-memory submission guard is neither distributed nor durable. A public live rollout requires authenticated durable quotas/idempotency and spend caps. This delivery is for a restricted POC.
@@ -58,7 +60,7 @@ Initial sandbox restrictions prevented package downloads, the build's CSS worker
 
 ## Exact remaining owner steps
 
-1. Place approved adult-person and outfit samples at the eight paths listed in the README. At minimum, provide the T01–T04 inputs. Keep private images out of `public/` and Git.
+1. Review the four included inputs and their license/quality limitations. For formal evaluation, provide clean approved references, including a simple modern gown; optionally fill the four remaining second-sample slots at the README paths. Keep private images out of `public/` and Git.
 2. Supply a private FASHN API key/credits and a random `DEMO_SESSION_SECRET` of at least 32 characters in ignored `.env.local`.
 3. Explicitly authorize a scoped paid test, starting with T01 and then T02. Record actual outputs, timings, credit charges and subjective quality in `docs/quality-test-results.md`; proceed to portraits only as agreed.
 4. Authorize any push/deployment separately. Before enabling live mode on Vercel, configure and verify platform protection, rate/spend controls and asset access, then set the production protection attestation.

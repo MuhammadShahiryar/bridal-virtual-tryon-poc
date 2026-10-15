@@ -4,6 +4,8 @@ Use this guide from the repository root with Node 24 and pnpm 10.30.3. The [READ
 
 For a nontechnical walkthrough of photographs, account/key setup, spending approval and protected hosting, start with the [beginner setup guide](beginner-setup-guide.md).
 
+Four downloaded sample inputs are included; the people are fictional AI-generated adults. See [image sources and limitations](demo-image-sources.md). For a local visual check, the `01` person and garment cards should display images, the two included people should be labeled **AI-generated adult**, and the footer's **Sample image sources & licenses** link should open the credits. The four optional `02` slots retain illustrations. Mock generation still returns the labeled simulation illustration, not a try-on photo.
+
 ## Start a safe local demonstration
 
 After installing dependencies and creating `.env.local` only if missing:

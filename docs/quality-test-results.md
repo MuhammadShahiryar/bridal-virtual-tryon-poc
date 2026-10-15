@@ -2,6 +2,8 @@
 
 No live FASHN calls have been made. No model quality, credit consumption or generation-time claim has been validated. Mock illustrations are not AI results.
 
+Four [starter inputs](demo-image-sources.md) now occupy the `01` slots. The people are fictional AI-generated adults; the Western dress is a layered historical gown rather than the planned simple modern gown. For any authorized run, record whether these fixtures or replacement studio images were used. Results with these fixtures cannot establish real-person identity preservation or satisfy the simple modern gown benchmark by themselves.
+
 Default configuration for future authorized tests: one PNG, fast/1K; `tryon-max` for full-body and `product-to-model` + `match_reference`, `3:4` for portraits. The SDK documentation compatibility caveat is recorded in the README.
 
 | Test | Person ID | Outfit ID | Model | Live status |

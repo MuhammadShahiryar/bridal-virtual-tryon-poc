@@ -8,20 +8,24 @@ For a free practice run, use the [mock testing guide](testing-guide.md). Mock mo
 
 ## 1. Prepare four photographs
 
+**Already done for a starter run:** four downloaded samples are included in the folders below. You can skip copying files and continue to step 2. The people are fictional AI-generated adults; the outfits are photographs of mannequins. See [sources, licenses and limitations](demo-image-sources.md). Four optional second-sample slots still show illustrations. No paid AI tests have been run.
+
+The samples let you explore the workflow, but a clean modern gown and better studio references are still needed for formal quality evaluation. Keep the source credits with shared images or adaptations as described in the source document.
+
 Choose adult-person photographs and garment photographs you have permission to use. Permission must cover sending identifiable photographs to the AI service. Before deployment, also confirm they are suitable for the restricted online demo. Keep private customer images out of this public-assets design.
 
 Start with these files inside your `bridal-virtual-tryon-poc` project:
 
 | Photograph | Exact filename | Folder inside the project |
 | --- | --- | --- |
-| One clear full-body adult photo | `fullbody-01.jpg` | `public/demo/people/` |
+| One full-body adult reference (included fictional sample) | `fullbody-01.png` | `public/demo/people/` |
 | One clear portrait showing the adult's face | `portrait-01.jpg` | `public/demo/people/` |
 | One complete Western wedding gown | `western-gown-01.jpg` | `public/demo/dresses/` |
 | One complete South Asian bridal outfit | `south-asian-lehenga-01.jpg` | `public/demo/dresses/` |
 
 In Finder or your editor, open the project folder, then `public`, then `demo`, then the appropriate `people` or `dresses` folder. Copy the approved photos there and rename them exactly as shown, including lowercase letters and hyphens.
 
-- Use actual JPEG files, each no larger than 10 MiB (roughly 10 MB). Renaming a PNG or HEIC file to `.jpg` does not convert it. On a Mac, you can open the source in Preview and use **File → Export → Format: JPEG** if conversion is needed.
+- Keep each file no larger than 10 MiB (roughly 10 MB). The first full-body reference uses PNG; the other paths use JPEG. A file's actual format must match its extension. On a Mac, use Preview's **File → Export → Format** to convert a replacement if needed; renaming a HEIC or PNG file to `.jpg` does not convert it. To change a slot's format, also update its fixed path in `src/lib/catalog.ts`.
 - For full-body photos, show the standing person clearly, preferably including the feet. For portraits, keep the face clear and well lit.
 - Show the entire gown. For the South Asian outfit, show the coordinated blouse, skirt/lehenga and dupatta together.
 - Avoid tiny, blurry or heavily filtered images, major obstructions and extreme crops. Do not stretch the image.
@@ -162,7 +166,7 @@ Deploy the protected mock version first. Open a private/incognito browser window
 | --- | --- |
 | The site's homepage | Access/login required before content is shown |
 | The same address followed by `/api/health` | Access/login required before API content is shown |
-| The same address followed by `/demo/people/fullbody-01.jpg` | Access/login required before the photograph is shown |
+| The same address followed by `/demo/people/fullbody-01.png` | Access/login required before the reference image is shown |
 
 Check them before signing in to that private window. If any content opens publicly, resolve access protection first. A private GitHub repository does not make the deployed website private.
 
