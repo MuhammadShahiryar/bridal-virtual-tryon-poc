@@ -42,5 +42,5 @@ describe('selection and truthful UI', () => {
     render(<TryOnResult job={job} state={{ predictionId: 'job', isMock: false, status: 'completed', imageUrl: 'https://cdn.fashn.ai/x.png', error: null }} person={people[2]} dress={dresses[0]} available={false} />);
     expect(screen.getByText('Face reference')).toBeInTheDocument(); expect(screen.getByText('AI-generated bridal look')).toBeInTheDocument(); expect(screen.queryByRole('slider')).not.toBeInTheDocument();
   });
-  it('offers a keyboard accessible genuine before/after control', () => { render(<BeforeAfterComparison before="/demo/people/fullbody-01.jpg" after="https://cdn.fashn.ai/x.png" />); const slider = screen.getByRole('slider'); fireEvent.change(slider, { target: { value: '70' } }); expect(slider).toHaveValue('70'); });
+  it('offers a keyboard accessible genuine before/after control', () => { render(<BeforeAfterComparison before="/demo/people/fullbody-01.png" after="https://cdn.fashn.ai/x.png" />); const slider = screen.getByRole('slider'); fireEvent.change(slider, { target: { value: '70' } }); expect(slider).toHaveValue('70'); });
 });

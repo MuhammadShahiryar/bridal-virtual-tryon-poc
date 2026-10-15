@@ -3,7 +3,7 @@ import { z } from 'zod';
 export type PhotoType = 'full-body' | 'portrait';
 export type DressCategory = 'western' | 'south-asian';
 export type PreviewMode = 'virtual-try-on' | 'bridal-look-preview';
-export type PersonItem = { id: string; displayName: string; photoType: PhotoType; imagePath: string; alt: string };
+export type PersonItem = { id: string; displayName: string; photoType: PhotoType; imagePath: string; alt: string; sampleNote?: string };
 export type DressItem = { id: string; displayName: string; category: DressCategory; structure: 'one-piece' | 'multi-piece'; imagePath: string; alt: string; notes?: string };
 export type CatalogItem = PersonItem | DressItem;
 export type AssetReadiness = Record<string, { available: boolean; message?: string }>;
