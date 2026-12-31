@@ -42,6 +42,12 @@ test('API rejects arbitrary jobs and cross-origin submission', async ({ request 
   expect((await request.post('/api/try-on', { headers: { Origin: 'https://evil.test' }, data: { personId: 'person-full-01', dressId: 'dress-western-01' } })).status()).toBe(403);
   expect((await request.post('/api/try-on', { headers: { Origin: 'http://localhost:3100', 'X-TryOn-Mode': 'live' }, data: { personId: 'person-full-01', dressId: 'dress-western-01' } })).status()).toBe(409);
 });
+test('generation also works when the page is opened by IP address', async ({ page }) => {
+  await page.goto('http://127.0.0.1:3100/');
+  const submission = page.waitForResponse(response => response.request().method() === 'POST' && response.url().endsWith('/api/try-on'));
+  await page.getByRole('button', { name: /Simulate Preview/ }).click();
+  expect((await submission).status()).toBe(202);
+});
 test('status rechecking and download errors preserve the original job', async ({ page }) => {
   const preview = page.getByRole('complementary', { name: 'Bridal preview' });
   let submissions = 0;

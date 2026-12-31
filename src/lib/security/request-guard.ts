@@ -41,8 +41,14 @@ export function requireJobTicket(request: NextRequest, id: string): { isMock: bo
   } catch { throw new AppError('UNAUTHORIZED', 'The prediction session is invalid or expired.', 401); }
 }
 export function guardOrigin(request: NextRequest) {
+  // Compare with the Host the browser addressed. nextUrl.origin is normalized to the
+  // server's own hostname, which rejects legitimate 127.0.0.1, LAN and proxied pages.
+  const host = request.headers.get('host') ?? request.nextUrl.host;
   const origin = request.headers.get('origin');
-  if (!origin || origin !== request.nextUrl.origin || request.headers.get('sec-fetch-site') === 'cross-site') throw new AppError('FORBIDDEN', 'Generation requests must come from this demo page.', 403);
+  const fetchSite = request.headers.get('sec-fetch-site');
+  const originUrl = origin && URL.canParse(origin) ? new URL(origin) : undefined;
+  const sameHost = !!originUrl && /^https?:$/.test(originUrl.protocol) && originUrl.host === host.toLowerCase();
+  if (!sameHost || (fetchSite && fetchSite !== 'same-origin')) throw new AppError('FORBIDDEN', 'Generation requests must come from this demo page.', 403);
 }
 export async function readBoundedJson(request: NextRequest) {
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') throw new AppError('INVALID_REQUEST', 'Use application/json.', 415);
