@@ -1,6 +1,6 @@
 # Implementation and validation status
 
-Date: 15 October 2026.
+Date: 15 October 2026. This is a historical record of the initial build; see the [README](../README.md) for current status.
 
 **Coding deliverable complete for phases 0–5. Four downloaded sample inputs are now included. Phase 6 requires credentials, spending approval, suitable evaluation inputs and human evaluation.** No paid AI calls, purchases, pushes or deployments were performed by the implementation agent.
 
@@ -20,7 +20,7 @@ The original specification remains at `BRIDAL_VIRTUAL_TRYON_CODEX_IMPLEMENTATION
 
 The optional advanced quality selector is omitted; fixed fast/1K/one-image defaults preserve the initial budget. No database, queue, image inference service or other out-of-scope infrastructure was added.
 
-For first-time setup and all environment variables, use the [README](../README.md). The [testing guide](testing-guide.md) contains command sequences, manual acceptance checks, focused/browser debugging commands and a non-billable mock API smoke test.
+For first-time setup and all environment variables, use the [operations guide](operations.md). The [testing guide](testing-guide.md) contains command sequences, manual acceptance checks, focused/browser debugging commands and a non-billable mock API smoke test.
 
 ## Commands actually executed
 

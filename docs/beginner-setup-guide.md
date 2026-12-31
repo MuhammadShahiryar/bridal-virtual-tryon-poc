@@ -30,7 +30,7 @@ In Finder or your editor, open the project folder, then `public`, then `demo`, t
 - Show the entire gown. For the South Asian outfit, show the coordinated blouse, skirt/lehenga and dupatta together.
 - Avoid tiny, blurry or heavily filtered images, major obstructions and extreme crops. Do not stretch the image.
 
-These four files cover the first four live test types. Later, add the second samples: `fullbody-02.jpg`, `portrait-02.jpg`, `western-gown-02.jpg` and `south-asian-lehenga-02.jpg` in their corresponding folders. The [complete asset manifest](../README.md#add-approved-images) lists all eight slots.
+These four files cover the first four live test types. Later, add the second samples: `fullbody-02.jpg`, `portrait-02.jpg`, `western-gown-02.jpg` and `south-asian-lehenga-02.jpg` in their corresponding folders. The [complete asset manifest](operations.md#add-approved-images) lists all eight slots.
 
 Reload the app after adding files. Selected files should show photographs instead of illustrations. Other missing slots may still show placeholders; you can test a valid selected pair without supplying every slot.
 
@@ -193,7 +193,7 @@ Obtain approval for the separately scoped online paid test, then verify the prot
 
 ## Useful companion documents
 
-- [README](../README.md): prerequisites, command reference, full asset manifest, API, security boundaries and troubleshooting.
+- [Operations guide](operations.md): prerequisites, command reference, full asset manifest, API, security boundaries and troubleshooting.
 - [Testing guide](testing-guide.md): automated checks, browser debugging, manual smoke checks and free mock API examples.
 - [Implementation report](implementation-status.md): what is implemented, checks actually run and limitations still requiring live verification.
 - [Quality log](quality-test-results.md): T01–T16 matrix and human review template.

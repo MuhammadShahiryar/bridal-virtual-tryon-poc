@@ -1,6 +1,6 @@
 # Running and testing the bridal demo
 
-Use this guide from the repository root with Node 24 and pnpm 10.30.3. The [README](../README.md) contains first-time setup, all eight image paths, environment variables, architecture, live configuration and deployment instructions. No database or separate backend service is needed.
+Use this guide from the repository root with Node 24 and pnpm 10.30.3. The [operations guide](operations.md) contains first-time setup, all eight image paths, environment variables, architecture, live configuration and deployment instructions. No database or separate backend service is needed.
 
 For a nontechnical walkthrough of photographs, account/key setup, spending approval and protected hosting, start with the [beginner setup guide](beginner-setup-guide.md).
 
@@ -36,7 +36,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-Expected current results: lint/types/build exit successfully, Vitest reports **129 passing tests in 10 files**, and Playwright reports **6 passing tests** across `desktop` and `mobile`. Counts may change as tests are added. No test validates AI realism or actual fit, and no automated test uses real provider credits.
+Expected current results: lint/types/build exit successfully, Vitest reports **138 passing tests in 10 files**, and Playwright reports **8 passing tests** across `desktop` and `mobile`. Counts may change as tests are added. No test validates AI realism or actual fit, and no automated test uses real provider credits.
 
 Browser installation is a one-time setup per browser revision/cache; repeat it after a Playwright upgrade. Linux hosts may also require system libraries:
 
@@ -129,6 +129,6 @@ Submission should return HTTP 202 with `isMock: true` and a prediction ID; compl
 
 ## Before any real AI test
 
-Read the [live setup](../README.md#enable-live-mode-only-when-authorized) and [quality log](quality-test-results.md). Provide consented adult-person/outfit images, private credentials/credits and a strong signing secret, then obtain explicit paid-test approval. Use development mode locally for approved live tests; production live mode additionally requires verified platform protection and its attestation. Reload browser tabs after changing modes.
+Read the [live setup](operations.md#enable-live-mode-only-when-authorized) and [quality log](quality-test-results.md). Provide consented adult-person/outfit images, private credentials/credits and a strong signing secret, then obtain explicit paid-test approval. Use development mode locally for approved live tests; production live mode additionally requires verified platform protection and its attestation. Reload browser tabs after changing modes.
 
 Run T01 first, then T02, then portraits only within the approved budget. Record actual time, credits, outcome and human quality observations. Never infer garment-fit accuracy from a successful response. Deployment, purchases, pushing code and the remaining paid matrix require separate owner authorization.
